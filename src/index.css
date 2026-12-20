@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 247 249;
+  --surface: 255 255 255;
+  --muted: 241 243 246;
+  --line: 226 229 234;
+  --ink: 17 24 39;
+  --sub: 91 100 114;
+  --accent: 13 148 136;
+  --accent-soft: 204 251 241;
+  --accent-ink: 15 94 89;
+}
+.dark {
+  --bg: 12 15 20;
+  --surface: 20 24 31;
+  --muted: 30 35 44;
+  --line: 42 49 60;
+  --ink: 236 239 244;
+  --sub: 150 160 175;
+  --accent-soft: 19 60 58;
+  --accent-ink: 153 230 220;
+}
+/* Accento per area */
+[data-area='clinica'] { --accent: 13 148 136; --accent-soft: 204 251 241; --accent-ink: 15 94 89; }
+[data-area='laboratorio'] { --accent: 79 70 229; --accent-soft: 224 231 255; --accent-ink: 55 48 163; }
+[data-area='amministrazione'] { --accent: 71 85 105; --accent-soft: 226 232 240; --accent-ink: 51 65 85; }
+.dark[data-area='clinica'] { --accent: 45 212 191; --accent-soft: 19 60 58; --accent-ink: 153 230 220; }
+.dark[data-area='laboratorio'] { --accent: 129 140 248; --accent-soft: 38 40 90; --accent-ink: 199 210 254; }
+.dark[data-area='amministrazione'] { --accent: 148 163 184; --accent-soft: 40 48 62; --accent-ink: 203 213 225; }
+
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-ink font-sans antialiased text-[14px]; }
+*:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+.row-compact td { padding-top: 4px; padding-bottom: 4px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+
+/* Stampa */
+.print-only { display: none; }
+.a4 { width: 210mm; min-height: 297mm; background: #fff; color: #111; padding: 16mm; box-shadow: 0 2px 16px rgb(0 0 0 / .15); margin: 0 auto; font-size: 11pt; }
+@media print {
+  @page { size: A4; margin: 0; }
+  body * { visibility: hidden; }
+  .a4, .a4 * { visibility: visible; }
+  .a4 { position: absolute; left: 0; top: 0; box-shadow: none; margin: 0; }
+  .no-print { display: none !important; }
+}
