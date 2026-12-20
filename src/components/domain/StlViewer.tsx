@@ -11,7 +11,7 @@ import { toast } from '@/store/ui'
 
 export interface StlSource { id: string; name: string; url?: string; data?: ArrayBuffer; color?: string; visible?: boolean }
 const BASE = import.meta.env.BASE_URL
-export const sampleUrl = (s: string) => `${BASE}samples/${s}.stl`.replace('//', '/')
+export const sampleUrl = (s: string) => `${BASE}samples/${s}.txt`.replace('//', '/')
 const COLORS = ['#e8dcc8', '#c9d6e8', '#f0c9a8', '#cbd5e1']
 const loader = new STLLoader()
 

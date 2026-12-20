@@ -68,7 +68,7 @@ function save(name: string) {
     ;[n[0] / l, n[1] / l, n[2] / l, ...t[0], ...t[1], ...t[2]].forEach((v, k) => buf.writeFloatLE(v, o + k * 4))
   })
   mkdirSync('public/samples', { recursive: true })
-  writeFileSync(`public/samples/${name}.stl`, buf)
+  writeFileSync(`public/samples/${name}.txt`, buf)
   console.log(name, tris.length, 'triangoli')
   tris.length = 0
 }
