@@ -127,7 +127,7 @@ export function Shell() {
       <aside aria-label="Navigazione principale" className={cn('no-print flex shrink-0 flex-col border-r border-line bg-surface transition-[width]', collapsed ? 'w-[60px]' : 'w-[232px]')}>
         <div className="flex h-14 items-center gap-2 border-b border-line px-3">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white">D</span>
-          {!collapsed && <div className="leading-tight"><div className="text-sm font-semibold">Dentec Suite</div><div className="text-[11px] text-sub">{AREA_LABEL[curArea]}</div></div>}
+          {!collapsed && <div className="leading-tight"><div className="text-sm font-semibold">Dentec Suite</div><div className="text-[10px] text-sub">powered by Pavini SRL</div></div>}
         </div>
         {areas.length > 1 && (
           <div className={cn('flex gap-1 p-2', collapsed && 'flex-col')} role="tablist" aria-label="Area">

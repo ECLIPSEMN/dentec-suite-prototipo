@@ -13,7 +13,7 @@ import { can } from '@/domain/roles'
 import type { LabOrder, OrderFile } from '@/domain/types'
 import { APPT_KIND_LABEL, STAFF } from '@/mocks/base'
 import { ago, fmtDate, fmtDateTime } from '@/lib/dates'
-import { TECH_LIST, orderSources } from './shared'
+import { TECH_LIST, orderSources, orderWorks } from './shared'
 import { advancePhase, currentPhase, Elapsed, fmtMin, PHASE_NEXT, useTimers } from './phases'
 import { OrderStatusPill } from '@/components/domain/badges'
 import { apptLabWarning } from '@/domain/sync'
@@ -137,7 +137,7 @@ export function TabDesign({ o, canEdit }: { o: LabOrder; canEdit: boolean }) {
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Proposta di progetto">
-          <StlViewer sources={cadFiles.length ? cadFiles.filter((f) => f.sample).map((f) => ({ id: f.id, name: `${f.nome} v${f.versione}`, url: orderSources(o).find((s) => s.id === f.id)?.url })) : orderSources(o).slice(0, 1)} highlight={o.elementi} height={300} mini />
+          <StlViewer sources={cadFiles.length ? cadFiles.filter((f) => f.sample).map((f) => ({ id: f.id, name: `${f.nome} v${f.versione}`, url: orderSources(o).find((s) => s.id === f.id)?.url })) : orderSources(o).slice(0, 1)} highlight={o.elementi} works={orderWorks(o)} height={300} mini />
         </Card>
         <div className="space-y-4">
           <Card title="File del progetto" pad={false}>

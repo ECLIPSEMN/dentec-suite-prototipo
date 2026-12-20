@@ -111,7 +111,7 @@ export function DesignSystem() {
         </div>
         <Card title="Viewer STL (three.js) — trascina qui un file .stl reale per vederlo in locale">
           <div className="mb-2 flex gap-2"><StlThumb sample="arcata-sup" size={72} /><StlThumb sample="edentula-sup" size={72} /><StlThumb sample="scanbody-inf" size={72} /></div>
-          <StlViewer height={380} highlight={[36, 46]} sources={[{ id: 'a', name: 'arcata_inf.stl', url: sampleUrl('scanbody-inf') }, { id: 'b', name: 'arcata_sup.stl', url: sampleUrl('arcata-sup'), visible: false }, { id: 'c', name: 'morso.stl', url: sampleUrl('morso'), visible: false }]} />
+          <StlViewer height={380} highlight={[36, 46]} works={{ 36: { titolo: "Corona in zirconia", righe: ["Colore A2"] }, 46: { titolo: "Corona in zirconia", righe: ["Colore A2"] } }} sources={[{ id: 'a', name: 'arcata_inf.stl', url: sampleUrl('scanbody-inf') }, { id: 'b', name: 'arcata_sup.stl', url: sampleUrl('arcata-sup'), visible: false }, { id: 'c', name: 'morso.stl', url: sampleUrl('morso'), visible: false }]} />
         </Card>
       </Section>
 

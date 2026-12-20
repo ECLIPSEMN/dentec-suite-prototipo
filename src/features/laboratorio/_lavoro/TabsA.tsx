@@ -8,7 +8,7 @@ import { StlViewer } from '@/components/domain/StlViewer'
 import { StlThumb } from '@/components/domain/StlThumb'
 import type { LabOrder, OrderFile } from '@/domain/types'
 import { fmtDate, fmtDateTime } from '@/lib/dates'
-import { orderSources } from './shared'
+import { orderSources, orderWorks } from './shared'
 
 /* ───────── Prescrizione (sola lettura) ───────── */
 export function TabPrescrizione({ o }: { o: LabOrder }) {
@@ -52,7 +52,7 @@ export function TabViewer({ o }: { o: LabOrder }) {
         <span className="text-sm font-medium">Arcata:</span>
         {([['tutte', 'Tutte (sovrapposte)'], ['sup', 'Superiore'], ['inf', 'Inferiore'], ['morso', 'Morso']] as const).map(([k, l]) => <Radio key={k} name={`arch-${o.id}`} label={l} checked={arch === k} onChange={() => setArch(k)} />)}
       </div>
-      <StlViewer sources={src} highlight={o.elementi} height={460} />
+      <StlViewer sources={src} highlight={o.elementi} works={orderWorks(o)} height={460} />
       <div className="flex items-start gap-2 rounded-md border border-dashed border-line bg-muted/40 p-3 text-sm"><Upload className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><span><b>Trascina qui un file .stl reale per visualizzarlo in locale.</b> Il file resta nel tuo browser e non viene inviato a nessun server. Usa i cursori di opacità per sovrapporre più scansioni; gli elementi del lavoro ({o.elementi.join(', ')}) sono evidenziati.</span></div>
       {src.length === 0 && <EmptyState icon={<Box className="h-8 w-8" />} title="Nessuna scansione 3D allegata" text="Carica un file dalla scheda File, oppure trascina qui un .stl dal tuo computer." />}
     </div>

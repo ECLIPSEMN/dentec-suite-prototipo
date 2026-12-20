@@ -16,7 +16,7 @@ import { CATALOG, CLIENTS, ORDER_TYPE_LABEL, STAFF, TECHS } from '@/mocks/base'
 import { ago, fmtDate, fmtDateTime } from '@/lib/dates'
 import { clientName, staffName, useCan } from '@/lib/helpers'
 import { cn } from '@/lib/utils'
-import { AlertChips, byPriority, estimateReady, INBOX, orderSources, UrgBadge, usePatientLabel, useVisibleOrders } from './_lavoro/shared'
+import { AlertChips, byPriority, estimateReady, INBOX, orderSources, orderWorks, UrgBadge, usePatientLabel, useVisibleOrders } from './_lavoro/shared'
 import { defaultFasi } from './_lavoro/phases'
 
 const ORIGIN_LABEL: Record<LabOrder['origine'], string> = { clinica: 'Prescrizione clinica Dentec', portale: 'Portale studi', manuale: 'Inserimento manuale (cedolino)' }
@@ -222,7 +222,7 @@ export function Posta() {
                     <p className={cn('text-xs font-medium', allGreen ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300')}>{allGreen ? 'Tutti i controlli automatici sono superati: puoi accettare.' : 'Alcuni controlli non sono superati: richiedi chiarimenti o proponi una nuova data.'}</p>
                   </div>
                 )}
-                {tab === 'viewer' && <StlViewer sources={orderSources(o)} highlight={o.elementi} height={240} mini />}
+                {tab === 'viewer' && <StlViewer sources={orderSources(o)} highlight={o.elementi} works={orderWorks(o)} height={240} mini />}
                 {tab === 'file' && (
                   <ul className="space-y-1.5">{o.files.map((f) => <li key={f.id} className="flex items-center gap-2 rounded-md border border-line p-2 text-sm"><StlThumb sample={f.sample} size={40} /><span className="flex-1">{f.nome} <span className="text-xs text-sub">v{f.versione}{f.nota ? ` · ${f.nota}` : ''}</span></span><Badge>{f.tipo}</Badge></li>)}{!o.files.length && <li className="text-sm text-sub">Nessun file allegato.</li>}</ul>
                 )}

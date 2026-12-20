@@ -45,7 +45,7 @@ export function Impostazioni() {
           <p className="mt-2 text-xs text-sub">Ogni studio può avere una preferenza diversa nella propria scheda cliente.</p>
         </Card>
         <Card title="Informazioni sul prototipo">
-          <dl className="divide-y divide-line"><KV k="Prodotto" v="Dentec Suite" /><KV k="Versione" v="0.9.0 (prototipo front-end)" /><KV k="Build" v={`demo ${new Date().toLocaleDateString('it-IT')}`} /><KV k="Dati" v="Fittizi · salvati nel browser (localStorage)" /><KV k="Back-end" v={<Badge tone="amber">Non presente</Badge>} /></dl>
+          <dl className="divide-y divide-line"><KV k="Prodotto" v="Dentec Suite powered by Pavini SRL" /><KV k="Versione" v="0.9.0 (prototipo front-end)" /><KV k="Build" v={`demo ${new Date().toLocaleDateString('it-IT')}`} /><KV k="Dati" v="Fittizi · salvati nel browser (localStorage)" /><KV k="Back-end" v={<Badge tone="amber">Non presente</Badge>} /></dl>
           {canReset && <div className="mt-4 border-t border-line pt-4"><Button variant="danger" icon={<RotateCcw className="h-4 w-4" />} onClick={() => setAsk(true)}>Ripristina dati demo</Button><p className="mt-1.5 text-xs text-sub">Riporta agenda, lavori, documenti e magazzini ai valori iniziali e annulla le modifiche locali.</p></div>}
         </Card>
       </div>

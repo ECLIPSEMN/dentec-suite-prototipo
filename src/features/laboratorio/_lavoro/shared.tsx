@@ -7,6 +7,7 @@ import { Avatar } from '@/components/ui/base'
 import { LateBadge, OriginBadge } from '@/components/domain/badges'
 import { StlThumb } from '@/components/domain/StlThumb'
 import { sampleUrl, type StlSource } from '@/components/domain/StlViewer'
+import type { ToothWork } from '@/components/domain/ArcataInterattiva'
 import { allowedOrderTransitions, ORDER_STATES, type OrderStatus } from '@/domain/machines'
 import type { Role } from '@/domain/roles'
 import type { LabOrder, Patient } from '@/domain/types'
@@ -59,6 +60,14 @@ export const isoLocalDay = (iso: string) => iso.slice(0, 10)
 export const orderSources = (o: LabOrder): StlSource[] =>
   o.files.filter((f) => f.sample).map((f) => ({ id: f.id, name: `${f.nome} v${f.versione}`, url: sampleUrl(f.sample!) }))
 
+/** Dettagli per dente mostrati nel modello 3D interattivo. */
+export const orderWorks = (o: LabOrder): Record<number, ToothWork> => {
+  const nome = ORDER_TYPE_LABEL[o.tipo] ?? o.tipo
+  const w: Record<number, ToothWork> = {}
+  for (const f of o.pilastri ?? []) w[f] = { titolo: 'Pilastro / moncone', ruolo: 'pilastro', righe: [nome, `Margine: ${o.margine}`] }
+  for (const f of o.elementi) w[f] = { titolo: nome, righe: [`Materiale: ${o.materiale}`, `Colore: ${o.colore}`, o.urgenza === 'urgente' ? 'URGENTE' : `Consegna: ${o.promessa.slice(0, 10).split('-').reverse().join('/')}`] }
+  return w
+}
 export const TECH_LIST = STAFF.filter((s) => s.ruolo === 'tecnico')
 
 export function UrgBadge({ o }: { o: LabOrder }) {

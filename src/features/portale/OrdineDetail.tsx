@@ -4,6 +4,7 @@ import { ArrowLeft, Ban, Check, FlaskConical, Paperclip, Pencil, Repeat, Send } 
 import { useStore } from '@/store'
 import { Badge, Button, Card, EmptyState, FutureButton, KV, Modal, Select, StatusStepper, Tabs, Textarea, Timeline } from '@/components/ui/base'
 import { LateBadge, OrderStatusPill } from '@/components/domain/badges'
+import { orderWorks } from '@/features/laboratorio/_lavoro/shared'
 import { StlViewer, sampleUrl, type StlSource } from '@/components/domain/StlViewer'
 import { StlThumb } from '@/components/domain/StlThumb'
 import { ORDER_FLOW, ORDER_STATES, allowedOrderTransitions, type OrderStatus } from '@/domain/machines'
@@ -119,7 +120,7 @@ export function PortaleOrdineDetail() {
                   {f.sample ? <StlThumb sample={f.sample} size={48} /> : <span className="flex h-12 w-12 items-center justify-center rounded bg-muted text-xs font-bold">{f.tipo}</span>}
                   <span className="min-w-0 flex-1 text-sm"><span className="block truncate font-medium">{f.nome}</span><span className="text-xs text-sub">{f.tipo} · v{f.versione} · {fmtDate(f.data)}</span></span>
                 </li>))}</ul>
-              {o.files.some((f) => f.sample && f.tipo === 'STL') && <div className="mt-4"><StlViewer sources={o.files.filter((f) => f.sample && f.tipo === 'STL').map((f): StlSource => ({ id: f.id, name: f.nome, url: sampleUrl(f.sample!) }))} height={300} /></div>}
+              {o.files.some((f) => f.sample && f.tipo === 'STL') && <div className="mt-4"><StlViewer sources={o.files.filter((f) => f.sample && f.tipo === 'STL').map((f): StlSource => ({ id: f.id, name: f.nome, url: sampleUrl(f.sample!) }))} highlight={o.elementi} works={orderWorks(o)} height={300} /></div>}
             </>
           )}
         </Card>

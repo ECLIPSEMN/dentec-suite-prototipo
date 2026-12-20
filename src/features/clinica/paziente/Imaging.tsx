@@ -107,7 +107,7 @@ function Viewer({ a, onClose }: { a: Attachment; onClose: () => void }) {
   const src = isStl ? (a.sample ? [{ id: a.id, name: a.nome, url: sampleUrl(a.sample) }] : b?.buf ? [{ id: a.id, name: a.nome, data: b.buf }] : []) : []
   return (
     <Modal wide open onClose={onClose} title={`${a.nome} · ${fmtDate(a.data)}`} footer={!isStl ? <FutureButton tip="aprirà il file direttamente nel software di imaging (es. Sidexis, Romexis, Exocad)" icon={<Scan className="h-4 w-4" />}>Apri nel software</FutureButton> : undefined}>
-      {isStl ? (src.length ? <StlViewer sources={src} highlight={a.denti} height={440} /> : <EmptyState icon={<Camera className="h-9 w-9" />} title="Anteprima non più disponibile" text="Il file STL caricato in una sessione precedente non è conservato nel prototipo. Ricaricalo per visualizzarlo." />)
+      {isStl ? (src.length ? <StlViewer sources={src} highlight={a.denti} works={Object.fromEntries(a.denti.map((d) => [d, { titolo: 'Dente taggato', righe: [a.nome] }]))} height={440} /> : <EmptyState icon={<Camera className="h-9 w-9" />} title="Anteprima non più disponibile" text="Il file STL caricato in una sessione precedente non è conservato nel prototipo. Ricaricalo per visualizzarlo." />)
         : b?.url ? <img src={b.url} alt={a.nome} className="mx-auto max-h-[60vh] rounded-lg" /> : <div className="mx-auto max-w-xl overflow-hidden rounded-lg"><Placeholder tipo={a.tipo} /></div>}
       <p className="mt-3 text-xs text-sub">{a.tipo} · {a.denti.length ? `Denti: ${a.denti.join(', ')}` : 'Nessun dente taggato'}{!isStl && !b?.url && ' · Anteprima segnaposto: in produzione qui compare l’immagine reale.'}</p>
     </Modal>
