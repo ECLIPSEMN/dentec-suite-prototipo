@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { CalendarClock, CalendarSync, Repeat2 } from 'lucide-react'
+import { Box, CalendarClock, CalendarSync, Repeat2 } from 'lucide-react'
 import { addDays, parseISO, setHours, setMinutes } from 'date-fns'
 import { useStore } from '@/store'
 import { toast } from '@/store/ui'
@@ -46,7 +46,7 @@ export function LavoroDetail() {
   const msgCount = useStore.getState().messages.filter((m) => m.contesto === 'ordine' && m.refId === o.id).length
   const hasProve = o.prove.length > 0 || o.esiti.length > 0 || ['in_prova', 'rientrato'].includes(o.stato)
   const tabs = [
-    { key: 'prescrizione', label: 'Prescrizione' }, { key: 'viewer', label: 'Viewer 3D' }, { key: 'file', label: 'File', count: o.files.length },
+    { key: 'prescrizione', label: 'Prescrizione' }, { key: 'viewer', label: 'Arcata 3D' }, { key: 'file', label: 'File', count: o.files.length },
     { key: 'fasi', label: 'Fasi' }, { key: 'materiali', label: 'Materiali e lotti', count: o.materiali.length },
     ...(o.designRichiesto ? [{ key: 'design', label: 'Approvazione design' }] : []),
     ...(hasProve ? [{ key: 'prove', label: 'Prove', count: o.esiti.length || undefined }] : []),
@@ -89,7 +89,7 @@ export function LavoroDetail() {
       <PageHeader title={<span className="inline-flex flex-wrap items-center gap-2">{o.codice}<OrderStatusPill s={o.stato} /><OriginBadge clienteId={o.clienteId} /><LateBadge o={o} /><UrgBadge o={o} /></span>}
         crumbs={[{ label: 'Laboratorio', to: '/laboratorio' }, { label: 'Lavori', to: '/laboratorio/lavori' }, { label: o.codice }]}
         sub={`${ORDER_TYPE_LABEL[o.tipo]} · elementi ${o.elementi.join(', ')}`}
-        actions={canPlan && o.stato !== 'annullato' && !INBOX.includes(o.stato) && <Button icon={<Repeat2 className="h-4 w-4" />} onClick={() => { setText(''); setErr(''); setRedo(true) }}>Rifacimento</Button>} />
+        actions={<><Button variant="accent" icon={<Box className="h-4 w-4" />} onClick={() => goTab('viewer')}>Arcata 3D</Button>{canPlan && o.stato !== 'annullato' && !INBOX.includes(o.stato) && <Button icon={<Repeat2 className="h-4 w-4" />} onClick={() => { setText(''); setErr(''); setRedo(true) }}>Rifacimento</Button>}</>} />
 
       <Card className="mb-4">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto]">
